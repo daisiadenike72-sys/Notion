@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+body{display:flex;justify-content:center;align-items:center}
+.clock{padding:28px;border-radius:24px;background:rgba(0,0,0,.9);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);color:#fff;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+#time{font-size:60px;font-weight:700}#seconds{font-size:24px;opacity:.7}#date{margin-top:12px;color:#ddd}#greeting{margin-top:18px;font-size:20px}
+</style></head><body><div class='clock'><div><span id='time'></span><span id='seconds'></span></div><div id='date'></div><div id='greeting'></div></div>
+<script>
+function u(){let n=new Date(),h=n.getHours(),m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0');time.textContent=(h%12||12)+":"+m+" "+(h>=12?"PM":"AM");seconds.textContent=":"+s;date.textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});greeting.textContent=h<12?"☀️ Good Morning":h<18?"🌤️ Good Afternoon":"🌙 Good Evening";}
+u();setInterval(u,1000);
+</script></body></html>
